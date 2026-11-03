@@ -1,0 +1,9 @@
+{
+  "name": "bi-backend",
+  "version": "0.3.0",
+  "description": "Estándar de IA del equipo backend Java (Spring Boot / Quarkus, hexagonal): reglas, skills on-demand y mapa del repo.",
+  "author": {
+    "name": "Equipo Backend"
+  },
+  "keywords": ["java", "spring-boot", "quarkus", "hexagonal", "tdd", "sdd", "code-review"]
+}

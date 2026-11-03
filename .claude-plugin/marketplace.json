@@ -1,0 +1,16 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "bi-standards",
+  "description": "Plugins internos del equipo de backend: convenciones, skills y flujo de trabajo para los repos Java (service y BFF).",
+  "owner": {
+    "name": "Equipo Backend"
+  },
+  "plugins": [
+    {
+      "name": "bi-backend",
+      "description": "Estándar de IA del equipo backend: reglas siempre activas, skills (SDD, TDD, code review, git, Sonar, Checkmarx), mapa del repo y comandos /scan, /spec, /init.",
+      "category": "development",
+      "source": "./plugins/bi-backend"
+    }
+  ]
+}

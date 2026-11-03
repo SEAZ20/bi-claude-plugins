@@ -1,0 +1,16 @@
+{
+  "description": "Al iniciar la sesión en un repo Java, inyecta las reglas del equipo y avisa si el mapa del repo falta o está desactualizado.",
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"${CLAUDE_PLUGIN_ROOT}/hooks/session-start.sh\"",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}

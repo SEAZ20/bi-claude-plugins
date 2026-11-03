@@ -1,0 +1,4 @@
+# Los scripts bash del plugin tienen que quedar con saltos de línea LF en todas las máquinas:
+# con CRLF (conversión por defecto de Git en Windows) bash falla al ejecutar el hook y el scan.
+* text=auto
+*.sh text eol=lf
