@@ -17,12 +17,12 @@
 - **Seguridad**: secretos por variables de entorno (nunca hardcode); sin stack traces ni SQL en las respuestas; ofuscar datos sensibles en logs.
 - **Interfaces** prefijadas con `I` (`IUserService`); la implementación va sin prefijo.
 - **Tests**: TDD; unit test en la capa de aplicación; ≥80% en módulos críticos.
-- **Commits** en Conventional Commits; PR con el template del equipo.
+- **Commits** en Conventional Commits; rama desde `dev` y commit con confirmación previa, sin PR (`commit-pr-writer`).
 
 ## Qué camino según la tarea
 | Tipo de tarea | Camino |
 | :--- | :--- |
-| Feature / HU nueva | Spec (`spec-driven-development`) → mapa → test primero (`tdd-java`) → implementación (`backend-service-conventions` / `bff-mobile-contract` / `java-collections-guide`) → auto-review (`code-review`) → Sonar/Checkmarx → rama desde `dev` y commit con confirmación previa, sin PR (`commit-pr-writer`) → merge (`git-workflow`). No se codea sin spec aprobada. |
+| Feature / HU nueva | Exploración (`bi-explorer`) → spec y plan (`bi-planner`, `spec-driven-development`) → mapa → test primero e implementación (`bi-implementer`, (`tdd-java`) → implementación (`backend-service-conventions` / `bff-mobile-contract` / `java-collections-guide`) → auto-review (`bi-reviewer`, `code-review`) → Sonar/Checkmarx → rama desde `dev` y commit con confirmación previa, sin PR (`commit-pr-writer`) → merge (`git-workflow`). No se codea sin spec aprobada. |
 | Bugfix | Test que reproduce el bug → mapa → fix → review → estática → commit/PR → merge. Sin spec de HU; referenciá el bug. |
 | Hotfix de producción | Rama `hotfix/` desde `master` → test → fix mínimo → review → commit/PR → merge a `master`+`dev`+`testing`. |
 | Refactor / deuda técnica | Sin spec nueva; apoyate en tests existentes (agregá si faltan) → refactor → review → commit `refactor:`. No cambia comportamiento. |
@@ -33,6 +33,20 @@
 
 Siempre: si tocaste código de negocio → tests + auto-review. ¿Service o BFF? Si dudás, resolvelo con
 `project-knowledge-graph` (o mirá el `CLAUDE.md` del repo) antes de elegir el contrato.
+
+## Agentes y modelo por fase
+Delegá cada fase al agente del plugin; cada uno corre con su modelo fijo.
+
+| Agente | Modelo | Fase |
+| :--- | :--- | :--- |
+| `bi-planner` | Opus | Plan, spec (`specs/<HU>.md`) y decisiones de diseño. No implementa. |
+| `bi-explorer` | Haiku | Explorar/leer el repo (solo lectura). |
+| `bi-reviewer` | Haiku | Revisar el diff contra `dev` y dar veredicto (solo lectura). |
+| `bi-implementer` | Sonnet | Implementar con TDD a partir de la spec aprobada. No commitea. |
+
+Orden: `bi-explorer` → `bi-planner` (el dev aprueba la spec) → `bi-implementer` → `bi-reviewer` → la
+sesión principal crea la rama y hace el commit con `commit-pr-writer` (muestra usuario de git y mensaje, y
+pregunta antes). Ningún agente hace commit, push ni PR.
 
 ## Skills del plugin (se cargan on-demand)
 `backend-service-conventions`, `bff-mobile-contract`, `spec-driven-development`, `tdd-java`, `git-workflow`,

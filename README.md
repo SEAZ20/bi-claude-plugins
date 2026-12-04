@@ -54,6 +54,7 @@ Después, en una terminal, `claude plugin update bi-backend@bi-standards`, y rei
 | :--- | :--- |
 | Hook `SessionStart` | Al abrir Claude Code en un repo Java (`pom.xml` / `build.gradle`) inyecta las reglas del equipo y avisa si el mapa del repo falta o está desactualizado. En repos que no son Java no hace nada. |
 | 11 skills | `spec-driven-development`, `tdd-java`, `code-review`, `commit-pr-writer`, `git-workflow`, `java-collections-guide`, `project-knowledge-graph`, `sonarqube-remediation`, `checkmarx-remediation`, `backend-service-conventions`*, `bff-mobile-contract`*. Se cargan solas según la tarea, o a mano con `/bi-backend:<skill>`. |
+| 4 agentes | Un modelo por fase: `bi-planner` (Opus: plan, spec, decisiones), `bi-explorer` (Haiku: explorar, solo lectura), `bi-reviewer` (Haiku: revisar el diff contra `dev`), `bi-implementer` (Sonnet: implementar con TDD). Ninguno hace commit: lo hace la sesión principal con `commit-pr-writer`. |
 | `/bi-backend:init` | Prepara un repo: detecta stack y tipo (service/BFF), escribe los comandos reales en `CLAUDE.md`, crea `specs/` y genera el mapa. |
 | `/bi-backend:scan` | Regenera `.ai/project-map/`. |
 | `/bi-backend:spec <HU>` | Crea `specs/<HU>.md` desde el template y espera aprobación antes de codear. |
