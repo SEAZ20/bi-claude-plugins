@@ -22,7 +22,7 @@
 ## Qué camino según la tarea
 | Tipo de tarea | Camino |
 | :--- | :--- |
-| Feature / HU nueva | Spec (`spec-driven-development`) → mapa → test primero (`tdd-java`) → implementación (`backend-service-conventions` / `bff-mobile-contract` / `java-collections-guide`) → auto-review (`code-review`) → Sonar/Checkmarx → commit/PR (`commit-pr-writer`) → merge (`git-workflow`). No se codea sin spec aprobada. |
+| Feature / HU nueva | Spec (`spec-driven-development`) → mapa → test primero (`tdd-java`) → implementación (`backend-service-conventions` / `bff-mobile-contract` / `java-collections-guide`) → auto-review (`code-review`) → Sonar/Checkmarx → rama desde `dev` y commit con confirmación previa, sin PR (`commit-pr-writer`) → merge (`git-workflow`). No se codea sin spec aprobada. |
 | Bugfix | Test que reproduce el bug → mapa → fix → review → estática → commit/PR → merge. Sin spec de HU; referenciá el bug. |
 | Hotfix de producción | Rama `hotfix/` desde `master` → test → fix mínimo → review → commit/PR → merge a `master`+`dev`+`testing`. |
 | Refactor / deuda técnica | Sin spec nueva; apoyate en tests existentes (agregá si faltan) → refactor → review → commit `refactor:`. No cambia comportamiento. |

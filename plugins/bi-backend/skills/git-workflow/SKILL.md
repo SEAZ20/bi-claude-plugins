@@ -4,8 +4,8 @@ description: >-
   Política de ramas y merge del equipo (GitFlow): ramas permanentes master/testing/dev, ramas temporales
   feature/release/hotfix con su nomenclatura, origen y destino, estrategia de merge en un solo commit
   (squash-and-merge), historial lineal, peer review obligatorio y sin auto-merge. Usar al crear ramas,
-  preparar releases o hotfixes, y al integrar un PR. Para redactar el mensaje de commit y completar el
-  template de PR, usar commit-pr-writer.
+  preparar releases o hotfixes, y al integrar un PR. Para crear la rama feature y redactar/hacer el
+  commit (sin crear PR), usar commit-pr-writer.
 ---
 
 # Git Workflow (GitFlow)
@@ -20,7 +20,7 @@ description: >-
 ## Ramas temporales (borrar tras el merge)
 | Tipo | Nomenclatura | Origen | Destino |
 | :--- | :--- | :--- | :--- |
-| Feature | `feature/#US_descripcion` (ej. `feature/179226_cuentas-movimientos`) | `dev` | `dev` |
+| Feature | `feature/numeroHU_nombre-rama` (ej. `feature/179226_cuentas-movimientos`) | `dev` | `dev` |
 | Release | `release/vX.Y.Z` | `dev` | `testing` y `master` |
 | Hotfix | `hotfix/vX.Y.Z` | `master` | `master`, `dev`, `testing` |
 
@@ -33,5 +33,5 @@ El historial de `dev`/`testing`/`master` debe ser lineal y semántico. **Todo PR
 
 ## Reglas de PR
 - **Peer review obligatorio.** No se permite auto-merge.
-- El título del commit resultante sigue Conventional Commits y la descripción usa el template del equipo
-  (ver `commit-pr-writer`), porque de ahí se generan las Release Notes automáticamente.
+- El título del commit resultante sigue Conventional Commits (ver `commit-pr-writer`), porque de ahí se
+  generan las Release Notes automáticamente. El agente no crea PRs: solo rama y commit.
