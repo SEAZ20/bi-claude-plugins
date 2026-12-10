@@ -1,7 +1,9 @@
 # bi-claude-plugins
 
-Marketplace interno de plugins de Claude Code del equipo backend. Contiene el plugin **`bi-backend`**:
-el estándar de IA para los repos Java (Spring Boot / Quarkus, hexagonal, service o BFF).
+Marketplace interno de plugins de Claude Code del equipo backend. Contiene:
+
+- **`bi-backend`**: el estándar de IA para los repos Java (Spring Boot / Quarkus, hexagonal, service o BFF).
+- **`task-writer`**: redacta las tareas del tablero a partir de lo trabajado en el chat (ver más abajo).
 
 ## Instalación (una vez por dev)
 
@@ -62,6 +64,19 @@ Después, en una terminal, `claude plugin update bi-backend@bi-standards`, y rei
 \* Borradores: tienen solo las reglas generales. **Hay que completarlos** con el contrato real (estructura de
 `ResponseDto`, headers, ejemplos JSON).
 
+## Plugin `task-writer`
+
+Redacta las tareas del tablero a partir de lo trabajado en el chat, en texto plano listo para copiar
+(formato `BMP - <micro>: <título>` + descripción breve).
+
+```
+/plugin install task-writer@bi-standards
+```
+
+- `/task-writer:tareas [hu|tareas]` → `hu`: tarea principal + subtareas; `tareas`: solo tareas; vacío: detecta y pregunta.
+- Si hubo desarrollo, pregunta si agregar las tareas de cierre **Versionamiento en ambientes DEV y QA**
+  (una por micro) y **Pruebas funcionales** (ambas recomendadas).
+
 ## Qué queda en cada repo (no en el plugin)
 
 Lo genera `/bi-backend:init` una vez por repo y se commitea:
@@ -72,8 +87,8 @@ Lo genera `/bi-backend:init` una vez por repo y se commitea:
 
 ## Cómo publicar cambios
 
-1. Editá lo que corresponda en `plugins/bi-backend/` (reglas en `rules/core-rules.md`, skills en `skills/`).
-2. Subí `version` en `plugins/bi-backend/.claude-plugin/plugin.json` (semver).
+1. Editá lo que corresponda en `plugins/<plugin>/` (en `bi-backend`: reglas en `rules/core-rules.md`, skills en `skills/`).
+2. Subí `version` en `plugins/<plugin>/.claude-plugin/plugin.json` (semver).
 3. Validá: `claude plugin validate .`
 4. PR → merge. Cada dev lo recibe con `/plugin marketplace update bi-standards`.
 

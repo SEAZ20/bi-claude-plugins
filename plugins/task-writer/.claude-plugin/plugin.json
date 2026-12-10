@@ -1,0 +1,13 @@
+{
+  "name": "task-writer",
+  "version": "0.2.0",
+  "description": "Genera en texto plano las tareas del tablero (formato 'BMP - <micro>: <título>') a partir del trabajo hecho en el chat.",
+  "author": {
+    "name": "Equipo Backend"
+  },
+  "keywords": [
+    "tareas",
+    "tablero",
+    "productividad"
+  ]
+}

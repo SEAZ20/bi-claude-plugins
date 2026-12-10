@@ -11,6 +11,12 @@
       "description": "Estándar de IA del equipo backend: reglas siempre activas, skills (SDD, TDD, code review, git, Sonar, Checkmarx), mapa del repo y comandos /scan, /spec, /init.",
       "category": "development",
       "source": "./plugins/bi-backend"
+    },
+    {
+      "name": "task-writer",
+      "description": "Genera en texto plano las tareas del tablero (formato 'BMP - <micro>: <título>'): tarea principal + subtareas o solo tareas, con versionamiento DEV/QA y pruebas funcionales al cerrar un desarrollo. Comando /tareas.",
+      "category": "productivity",
+      "source": "./plugins/task-writer"
     }
   ]
 }
